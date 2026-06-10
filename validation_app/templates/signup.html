@@ -1,0 +1,118 @@
+{% extends 'base.html' %}{% load static %} {% block content %}
+
+<div class="container signup-wrapper">
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-4 col-md-6 col-sm-8 col-11">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Sign Up</h2>
+
+          <form method="POST" id="signupForm" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label"> Username </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="username"
+                id="username"
+              />
+
+              <small id="usernameError" class="text-danger">
+                {{ form.username.errors.0 }}
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Mobile Number </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="mobile"
+                id="mobile"
+              />
+
+              <small id="mobileError" class="text-danger">
+                {{ form.mobile.errors.0 }}
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Email Address </label>
+
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                id="email"
+              />
+
+              <small id="emailError" class="text-danger"></small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Password </label>
+
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  name="password"
+                  id="password"
+                />
+
+                <span
+                  class="input-group-text"
+                  onclick="togglePassword()"
+                  style="cursor: pointer"
+                >
+                  <i class="bi bi-eye-fill"></i>
+                </span>
+              </div>
+
+              <small id="passwordError" class="text-danger"></small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Confirm Password </label>
+
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control"
+                  name="confirm_password"
+                  id="confirm_password"
+                />
+
+                <span
+                  class="input-group-text"
+                  onclick="toggleConfirmPassword()"
+                  style="cursor: pointer"
+                >
+                  <i class="bi bi-eye-fill"></i>
+                </span>
+              </div>
+
+              <small id="confirmPasswordError" class="text-danger"></small>
+            </div>
+
+            <button class="btn btn-primary w-100">Register</button>
+          </form>
+
+          <p class="text-center mt-3">
+            Already have an account?
+
+            <a href="{% url 'signin' %}"> Login </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script src="{% static 'js/signup.js' %}"></script>
+{% endblock %}

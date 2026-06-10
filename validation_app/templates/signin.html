@@ -1,0 +1,79 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<div
+  class="container d-flex justify-content-center align-items-center min-vh-70"
+>
+  <div class="row justify-content-center w-100">
+    <div class="col-lg-5 col-md-7 col-sm-10">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Sign In</h2>
+
+          <form method="POST" id="signinForm" >
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label"> Username </label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="username"
+                id="username"
+                autocomplete="off"
+              />
+
+              <small id="usernameError" class="text-danger">
+                {{ username_error }}
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Password </label>
+
+              <div class="input-group">
+                <div class="input-group">
+                  <input
+                    type="password"
+                    class="form-control"
+                    name="password"
+                    id="password"
+                    autocomplete="off"
+                  />
+
+                  <span
+                    class="input-group-text"
+                    onclick="togglePassword()"
+                    style="cursor: pointer"
+                  >
+                    <i class="bi bi-eye-fill"></i>
+                  </span>
+                </div>
+
+                <small id="passwordError" class="text-danger">
+                  {{ password_error }}
+                </small>
+              </div>
+            </div>
+
+            <button class="btn btn-success w-100">Login</button>
+          </form>
+
+          <p class="text-center mt-3">
+            Don't have an account?
+
+            <a href="{% url 'signup' %}"> Register </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% if messages %} {% for message in messages %}
+  <script>
+    showToast("{{ message }}");
+  </script>
+  {% endfor %} {% endif %} {% endblock %} {% block scripts %}
+  <script src="{% static 'js/signin.js' %}"></script>
+  {% endblock %} enaku indha page refresh aana clear aairanum fields adhuku code
+  enna iruku and if i refresh enaku andha toast message vara koodathu
+</div>
